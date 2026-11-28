@@ -7,3 +7,6 @@ out
 next-env.d.ts
 test-results
 playwright-report
+
+# Written by `next dev` on its own (notes for AI coding agents), not part of the project
+AGENTS.md
