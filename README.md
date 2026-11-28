@@ -31,20 +31,18 @@ npm run test:e2e       # starts the site on port 3100 itself, or reuses one alre
 
 The project is in the repository https://github.com/charlings/vibestudio (branch `main`), and each finished phase is a commit there.
 
-**First time**, in a folder that does not exist yet (for example on the Desktop, in a Command Prompt):
+**First time.** Open a terminal (Command Prompt or PowerShell) in the folder that should hold the project, for example your Desktop, then:
 
 ```bat
-cd %USERPROFILE%\Desktop
 git clone https://github.com/charlings/vibestudio.git vibe-studios-web
 cd vibe-studios-web
 npm install
 npm run dev
 ```
 
-If the folder already holds the project from a zip, connect it instead. This replaces the project files with the repository's; `node_modules` and `.env.local` are left alone:
+If the folder already holds the project from a zip, open a terminal inside it and connect it instead. This replaces the project files with the repository's; `node_modules` and `.env.local` are left alone:
 
 ```bat
-cd %USERPROFILE%\Desktop\vibe-studios-web
 git init -b main
 git remote add origin https://github.com/charlings/vibestudio.git
 git fetch origin
