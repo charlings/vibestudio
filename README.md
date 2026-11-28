@@ -29,12 +29,40 @@ npm run test:e2e       # starts the site on port 3100 itself, or reuses one alre
 
 ## Updating this folder
 
-Each finished phase arrives as a new `vibe-studios-web.zip`. The first time, unzip it into the folder that should hold the project (for example `C:\Users\charles.udeh\Desktop`), run `npm install` and `npm run dev`. After that, for every update:
+The project is in the repository https://github.com/charlings/vibestudio (branch `main`), and each finished phase is a commit there.
+
+**First time**, in a folder that does not exist yet (for example on the Desktop, in a Command Prompt):
+
+```bat
+cd %USERPROFILE%\Desktop
+git clone https://github.com/charlings/vibestudio.git vibe-studios-web
+cd vibe-studios-web
+npm install
+npm run dev
+```
+
+If the folder already holds the project from a zip, connect it instead. This replaces the project files with the repository's; `node_modules` and `.env.local` are left alone:
+
+```bat
+cd %USERPROFILE%\Desktop\vibe-studios-web
+git init -b main
+git remote add origin https://github.com/charlings/vibestudio.git
+git fetch origin
+git reset --hard origin/main
+git branch --set-upstream-to=origin/main main
+npm install
+```
+
+**Every update after that:** `git pull`, then `npm install` (quick when nothing changed). If you have edited files yourself, commit or stash them first, or `git pull` will say which files clash.
+
+### Without git
+
+Each finished phase also comes as a new `vibe-studios-web.zip`. The first time, unzip it into the folder that should hold the project (for example `C:\Users\charles.udeh\Desktop`), run `npm install` and `npm run dev`. After that, for every update:
 
 1. Download the new zip (it lands in your Downloads folder).
 2. Double-click `update.cmd` in the project folder. It unpacks the newest `vibe-studios-web*.zip` from Downloads over the project, then runs `npm install`. It needs nothing but Node (Windows 10 and 11 include `tar`) and no admin rights. To use a zip from somewhere else, run `update.cmd "C:\path\to\vibe-studios-web.zip"`.
 
-`node_modules`, `.next` and `.env.local` are not in the zip, so they are never touched. A file that a later phase removes stays on disk until you delete it; the hand-off note names any. To unpack by hand instead, extract the zip into the folder that holds the project and choose Replace. If the project is in a git repository, `git pull` does the same job.
+`node_modules`, `.next` and `.env.local` are not in the zip, so they are never touched. A file that a later phase removes stays on disk until you delete it; the hand-off note names any. To unpack by hand instead, extract the zip into the folder that holds the project and choose Replace.
 
 ## Settings (`.env.local`, see `.env.example`)
 
