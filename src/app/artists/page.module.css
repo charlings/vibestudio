@@ -1,0 +1,65 @@
+.grid {
+  margin-top: 24px;
+}
+
+.cta {
+  margin-top: 40px;
+}
+
+.releases {
+  margin-top: 44px;
+}
+
+.releasesHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--vibe-line);
+}
+
+.releasesTitle {
+  --fs: 36px;
+  --lh: 1;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    margin-top: 40px;
+  }
+
+  .cta {
+    margin-top: 56px;
+  }
+
+  .releases {
+    margin-top: 64px;
+  }
+
+  .releasesTitle {
+    --fs: 48px;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin-top: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta {
+    margin-top: 72px;
+  }
+  .releases {
+    margin-top: 80px;
+  }
+}

@@ -1,0 +1,19 @@
+.track {
+  height: var(--vibe-progress-h);
+  background: var(--vibe-raised);
+}
+
+.fill {
+  height: 100%;
+  background: var(--vibe-red);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Desktop has no progress bar: the page is short enough to read from the header (spec 6.3) */
+@media (min-width: 1024px) {
+  .track {
+    display: none;
+  }
+}

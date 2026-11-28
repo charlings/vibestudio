@@ -1,0 +1,49 @@
+.wrap {
+  max-width: 720px;
+  padding-block: 8px 16px;
+}
+
+/* Outlined so it reads as a texture and never competes with the heading */
+.code {
+  --fs: calc(140px + 110 * var(--vp));
+  --lh: 0.8;
+  --ls: 0.02em;
+  margin-bottom: 20px;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--vibe-line-strong);
+}
+
+.title {
+  --fs: calc(48px + 40 * var(--vp));
+  --lh: 0.95;
+  margin-top: 12px;
+}
+
+.text {
+  --fs: calc(16px + 3 * var(--vp));
+  --lh: 1.55;
+  margin-top: 14px;
+  max-width: 520px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    padding-block: 24px 40px;
+  }
+}

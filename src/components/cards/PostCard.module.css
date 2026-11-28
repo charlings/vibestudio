@@ -1,0 +1,212 @@
+.card {
+  display: block;
+  min-width: 0;
+  --slot-ratio: 16 / 9;
+}
+
+.body {
+  min-width: 0;
+}
+
+.title {
+  --lh: 1;
+  --fs: 32px;
+  --fw: 700;
+  margin-top: 8px;
+}
+
+.excerpt {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vibe-text-3);
+  text-wrap: pretty;
+}
+
+.featured .body {
+  margin-top: 14px;
+}
+
+/* Mobile row: square thumbnail beside tag, date and a title clamped to three lines */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vibe-line);
+  --slot-w: 88px;
+  --slot-ratio: 1 / 1;
+}
+
+.row.last {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.row .media {
+  flex: none;
+}
+
+.row .media :global(.slot-root) {
+  --tick: 6px;
+  --tick-o: 6px;
+}
+.row .media :global(.slot-caption) {
+  display: none;
+}
+
+.row .body {
+  flex: 1;
+}
+
+.row .title {
+  --fs: 24px;
+  --fw: 600;
+  --lh: 1.02;
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.row.twoLines .title {
+  -webkit-line-clamp: 2;
+}
+
+.row .excerpt {
+  display: none;
+}
+
+/* The boards show the read time on stacked cards only; a list row ends at the date */
+.row :global(.post-rt) {
+  display: none;
+}
+
+/* Tablet rows (before they stack) get a bigger thumbnail */
+@media (min-width: 768px) {
+  .row {
+    --slot-w: 120px;
+    gap: 20px;
+  }
+  .row .title {
+    --fs: 28px;
+  }
+}
+
+/* A row at every width (profile pages): larger title once there is room */
+@media (min-width: 1024px) {
+  .never.row {
+    --slot-w: 120px;
+  }
+  .never.row .title {
+    --fs: 32px;
+  }
+}
+
+/*
+ * Stacked card: a 16:10 image above tag, date, title and excerpt.
+ * stackMd stacks from 768 px (Bulletin index grid). stackLg stacks from 1024 px (three across on the home page).
+ */
+@media (min-width: 768px) {
+  .stackMd.row,
+  .stackMd.featured {
+    display: block;
+    padding-bottom: 0;
+    border-bottom: 0;
+    --slot-w: 100%;
+    --slot-ratio: 16 / 10;
+  }
+  .stackMd.row .media :global(.slot-root) {
+    --tick: 10px;
+    --tick-o: 8px;
+  }
+  .stackMd.row .media :global(.slot-caption) {
+    display: flex;
+  }
+  .stackMd.row .body,
+  .stackMd.featured .body {
+    margin-top: 16px;
+  }
+  .stackMd.row .title,
+  .stackMd.featured .title {
+    --fs: 30px;
+    --fw: 700;
+    --lh: 1;
+    display: block;
+    margin-top: 10px;
+    overflow: visible;
+  }
+  .stackMd.lg.row .title,
+  .stackMd.lg.featured .title {
+    --fs: 34px;
+  }
+  .stackMd.md.row .title,
+  .stackMd.md.featured .title {
+    --fs: 26px;
+  }
+  .stackMd:not(.noExcerpt) .excerpt,
+  .stackMd.row:not(.noExcerpt) .excerpt {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .stackMd.noExcerpt .excerpt {
+    display: none;
+  }
+  .stackMd.row :global(.post-rt) {
+    display: contents;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stackLg.row,
+  .stackLg.featured {
+    display: block;
+    padding-bottom: 0;
+    border-bottom: 0;
+    --slot-w: 100%;
+    --slot-ratio: 16 / 10;
+  }
+  .stackLg.row .media :global(.slot-root) {
+    --tick: 10px;
+    --tick-o: 8px;
+  }
+  .stackLg.row .media :global(.slot-caption) {
+    display: flex;
+  }
+  .stackLg.row .body,
+  .stackLg.featured .body {
+    margin-top: 16px;
+  }
+  .stackLg.row .title,
+  .stackLg.featured .title {
+    --fs: 30px;
+    --fw: 700;
+    --lh: 1;
+    display: block;
+    margin-top: 10px;
+    overflow: visible;
+  }
+  .stackLg.lg.row .title,
+  .stackLg.lg.featured .title {
+    --fs: 34px;
+  }
+  .stackLg.md.row .title,
+  .stackLg.md.featured .title {
+    --fs: 26px;
+  }
+  .stackLg:not(.noExcerpt) .excerpt,
+  .stackLg.row:not(.noExcerpt) .excerpt {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .stackLg.noExcerpt .excerpt {
+    display: none;
+  }
+  .stackLg.row :global(.post-rt) {
+    display: contents;
+  }
+}

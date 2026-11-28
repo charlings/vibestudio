@@ -1,0 +1,47 @@
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+/* The two rows sit under a hairline, 24 px below the featured card */
+.posts > :nth-child(2) {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--vibe-line);
+}
+
+.all {
+  margin-top: 28px;
+}
+
+.all > * {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .all > * {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 28px;
+    margin-top: 0;
+  }
+
+  .posts > :nth-child(2) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* All posts lives in the heading row on desktop */
+  .all {
+    display: none;
+  }
+}

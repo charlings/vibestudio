@@ -1,0 +1,169 @@
+.footer {
+  flex: none;
+  background: var(--vibe-bg-1);
+  border-top: 1px solid var(--vibe-line);
+}
+
+.inner {
+  padding-block: 32px 24px;
+}
+
+.grid {
+  display: grid;
+  gap: 0;
+}
+
+.line {
+  max-width: 276px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vibe-text-3);
+}
+
+.explore {
+  margin-top: 20px;
+}
+
+.heading {
+  display: none;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--vibe-font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vibe-text-1);
+  transition: color var(--vibe-dur-fast) ease-out;
+}
+.link:hover {
+  color: var(--vibe-red-text);
+}
+
+/* The phone and email rows are on the Contact page for mobile */
+.direct {
+  display: none;
+}
+
+.follow {
+  margin-top: 20px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.copy {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--vibe-line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--vibe-text-3);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-block: 56px 32px;
+  }
+
+  /* Tablet: the brand line and the contact column sit on the left, Explore runs down the right */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'brand explore'
+      'reach explore';
+    align-items: start;
+    gap: 40px 48px;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+  .explore {
+    grid-area: explore;
+  }
+  .reach {
+    grid-area: reach;
+  }
+
+  .line {
+    max-width: 292px;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .explore {
+    margin-top: 0;
+  }
+
+  .heading {
+    display: block;
+  }
+
+  .links {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .direct {
+    display: block;
+  }
+
+  .contact {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0;
+    font-size: 17px;
+    color: var(--vibe-text-1);
+    overflow-wrap: anywhere;
+    transition: color var(--vibe-dur-fast) ease-out;
+  }
+  .heading + .contact {
+    margin-top: 8px;
+  }
+  .contact:hover {
+    color: var(--vibe-red-text);
+  }
+
+  .follow {
+    margin-top: 16px;
+  }
+
+  .copy {
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 13px;
+  }
+}
+
+/* Desktop: three columns. Between 1024 and 1279 px the contact column gets the most room so the four social chips stay on one row */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+    grid-template-areas: 'brand explore reach';
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

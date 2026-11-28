@@ -1,0 +1,66 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+}
+
+/* Two columns on mobile, four from tablet (spec 8.2) */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+.card {
+  display: block;
+  min-width: 0;
+}
+
+.name {
+  --fs: 22px;
+  --fw: 600;
+  --lh: 1;
+  margin-top: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.role {
+  --fs: 12px;
+  --ls: 0.1em;
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .name {
+    --fs: 24px;
+    margin-top: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .name {
+    --fs: 34px;
+  }
+  .role {
+    --ls: 0.12em;
+  }
+}
+
+/* "More artists" on a profile */
+.mini .name {
+  --fs: 20px;
+  white-space: normal;
+}
+.mini .role {
+  --fs: 11px;
+}
+
+@media (min-width: 1024px) {
+  .mini .name {
+    --fs: 24px;
+    margin-top: 12px;
+  }
+}

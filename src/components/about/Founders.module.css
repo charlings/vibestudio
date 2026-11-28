@@ -1,0 +1,48 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.person {
+  min-width: 0;
+}
+
+.name {
+  --fs: 22px;
+  --fw: 600;
+  --lh: 1;
+  margin-top: 12px;
+  white-space: nowrap;
+}
+
+.role {
+  --fs: 12px;
+  --ls: 0.1em;
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    gap: 24px;
+  }
+  .name {
+    --fs: 30px;
+    margin-top: 16px;
+  }
+  .role {
+    --fs: 13px;
+    margin-top: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    margin-top: 0;
+  }
+  .name {
+    --fs: 34px;
+  }
+}

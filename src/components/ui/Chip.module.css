@@ -1,0 +1,62 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--vibe-font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--vibe-text-1);
+  background: transparent;
+  border: 1px solid var(--vibe-line-strong);
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--vibe-dur-fast) ease-out,
+    border-color var(--vibe-dur-fast) ease-out;
+}
+
+.chip:hover {
+  border-color: var(--vibe-text-1);
+}
+
+.chip:focus-visible {
+  outline-offset: 2px;
+}
+
+.selected,
+.selected:hover {
+  background: var(--vibe-red);
+  border-color: var(--vibe-red);
+  color: #fff;
+}
+
+.small {
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+@media (min-width: 1024px) {
+  .small {
+    font-size: 14px;
+    padding: 0 14px;
+  }
+}
+
+/* A plain tag, for example a collaborator who has no profile */
+.static {
+  cursor: default;
+  background: var(--vibe-surface);
+  border-color: var(--vibe-line);
+  color: var(--vibe-text-2);
+}
+.static:hover {
+  border-color: var(--vibe-line);
+}

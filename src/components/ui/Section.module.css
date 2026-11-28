@@ -1,0 +1,80 @@
+.section {
+  background: var(--vibe-bg-0);
+  border-top: 1px solid var(--vibe-line);
+}
+
+.alt {
+  background: var(--vibe-bg-1);
+}
+
+.flush {
+  border-top: 0;
+}
+
+.inner {
+  padding-block: 36px 40px;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-block: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding-block: 96px;
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.titleWrap {
+  min-width: 0;
+}
+
+.title {
+  --lh: 0.92;
+  margin-top: 12px;
+}
+
+.sizeSection {
+  --fs: calc(64px + 24 * var(--vp));
+}
+.sizePage {
+  --fs: calc(64px + 48 * var(--vp));
+}
+.sizeContact {
+  --fs: calc(56px + 32 * var(--vp));
+}
+
+@media (min-width: 1024px) {
+  .title {
+    --lh: 0.9;
+    margin-top: 14px;
+  }
+}
+
+.right {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    margin-bottom: 40px;
+  }
+  .right {
+    display: block;
+  }
+}
+
+/* Last, so it wins over the desktop margin above */
+.tight {
+  margin-bottom: 0;
+}

@@ -1,0 +1,73 @@
+.list {
+  margin: 12px 0 0 6px;
+}
+
+.item {
+  position: relative;
+  padding: 0 0 22px 24px;
+  border-left: 2px solid var(--vibe-line);
+}
+
+/* The marker: a 10 px red square centred on the rule */
+.item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  background: var(--vibe-red);
+}
+
+.date {
+  --fs: 12px;
+  --ls: 0.12em;
+  display: block;
+  color: var(--vibe-red-text);
+}
+
+.title {
+  --fs: 26px;
+  --fw: 600;
+  --lh: 1.02;
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .list {
+    margin-top: 20px;
+  }
+  .item {
+    padding-bottom: 28px;
+  }
+  .date {
+    --fs: 13px;
+  }
+  .title {
+    --fs: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+    margin: 6px 0 0;
+  }
+
+  .item {
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 2px solid var(--vibe-line);
+  }
+  .item::before {
+    left: 0;
+    top: -6px;
+  }
+
+  .title {
+    --fs: 36px;
+    margin-top: 8px;
+  }
+}

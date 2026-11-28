@@ -1,0 +1,58 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.logo img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Header and menu: 42 px tall on a phone (the pin sits above the letters, so the letters themselves are about
+   25 px and the tagline lines about 10 px), 44 px from 768 px. It never shrinks: the header picks the compact or
+   horizontal file by width instead (see Logo.tsx). At 360 px the horizontal logo leaves 10 px to spare next to
+   the Tickets and menu buttons. */
+.header {
+  flex: none;
+}
+.header img {
+  width: auto;
+  height: 42px;
+}
+
+/* Footer: the stacked lockup, wide enough that the tagline is about 9 px tall */
+.footer {
+  align-items: flex-start;
+}
+.footer img {
+  width: 228px;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .header img {
+    height: 44px;
+  }
+  .footer img {
+    width: 252px;
+  }
+}
+
+/* Desktop: 48 px tall with the compact file (1024 to 1119 px), 52 px with the horizontal one from 1120 px.
+   The lockup is lifted 5 px so the letters, not the pin, sit on the centre line of the nav. */
+@media (min-width: 1024px) {
+  .header img {
+    height: 48px;
+    transform: translateY(-5px);
+  }
+  .footer img {
+    width: 268px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .header img {
+    height: 52px;
+  }
+}

@@ -1,0 +1,16 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.red {
+  color: var(--vibe-red-text);
+}
+
+.rule {
+  flex: none;
+  width: var(--rule, 24px);
+  height: 2px;
+  background: var(--vibe-red);
+}

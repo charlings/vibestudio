@@ -1,0 +1,42 @@
+.intro {
+  max-width: 360px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--vibe-text-3);
+}
+
+/* Mobile and tablet only: the desktop rows already end in a Start a project button above and below */
+.help {
+  margin-top: 32px;
+  padding: 20px;
+}
+
+.helpTitle {
+  --fs: 30px;
+  --lh: 1;
+}
+
+.helpText {
+  --fs: 14px;
+  --lh: 1.5;
+  margin-top: 8px;
+}
+
+.helpAction {
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .help {
+    padding: 28px;
+  }
+  .helpAction > * {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .help {
+    display: none;
+  }
+}

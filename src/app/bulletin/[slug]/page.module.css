@@ -1,0 +1,169 @@
+.article {
+  max-width: 880px;
+}
+
+.cover {
+  margin-top: 4px;
+}
+
+.header {
+  margin-top: 20px;
+}
+
+.title {
+  --fs: calc(40px + 36 * var(--vp));
+  --lh: 0.98;
+  margin-top: 10px;
+}
+
+.by {
+  --fs: 12px;
+  --ls: 0.12em;
+  margin-top: 14px;
+}
+
+.prose {
+  max-width: 720px;
+}
+
+.lead {
+  margin-top: 20px;
+  font-size: calc(19px + 3 * var(--vp));
+  line-height: 1.55;
+  color: var(--vibe-text-2);
+  text-wrap: pretty;
+}
+
+.p {
+  margin-top: 18px;
+  font-size: calc(16px + 1 * var(--vp));
+  line-height: 1.7;
+  color: var(--vibe-text-3);
+  text-wrap: pretty;
+}
+
+/* The term panel: a word or phrase the story is about */
+.term {
+  margin-top: 24px;
+  padding: 18px 18px 18px 20px;
+  background: var(--vibe-surface);
+  border: 1px solid var(--vibe-line);
+  border-left: 3px solid var(--vibe-red);
+}
+
+.termLabel {
+  --fs: 11px;
+  --ls: 0.16em;
+  color: var(--vibe-red-text);
+}
+
+.termTitle {
+  --fs: 36px;
+  --lh: 1;
+  margin-top: 8px;
+}
+
+.termText {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vibe-text-3);
+}
+
+.note {
+  margin-top: 24px;
+  padding: 12px 14px;
+  border: 1px dashed var(--vibe-line-strong);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vibe-text-3);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--vibe-line);
+}
+.share > :first-child {
+  margin-right: 4px;
+}
+
+.more {
+  margin-top: 44px;
+}
+
+.moreHead {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--vibe-line);
+}
+
+.moreTitle {
+  --fs: 32px;
+  --lh: 1;
+}
+
+.moreList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.cta {
+  margin-top: 36px;
+}
+
+@media (min-width: 768px) {
+  .prose .lead {
+    margin-top: 28px;
+  }
+  .p {
+    margin-top: 22px;
+  }
+
+  .moreTitle {
+    --fs: 44px;
+  }
+
+  .moreList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin-top: 28px;
+  }
+
+  .more {
+    margin-top: 64px;
+  }
+  .cta {
+    margin-top: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header {
+    margin-top: 28px;
+  }
+  .by {
+    margin-top: 16px;
+  }
+  .term {
+    padding: 24px 24px 24px 28px;
+  }
+  .termTitle {
+    --fs: 48px;
+  }
+  .termText {
+    font-size: 16px;
+  }
+  .more {
+    margin-top: 88px;
+  }
+  .cta {
+    margin-top: 72px;
+  }
+}

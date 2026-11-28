@@ -1,0 +1,77 @@
+.strip {
+  background: var(--vibe-bg-0);
+  border-top: 1px solid var(--vibe-line);
+}
+
+.inner {
+  padding-block: 40px 48px;
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding-block: 56px 64px;
+  }
+}
+
+/* Two across on a phone, three on a tablet, five from 1024 px. A short last row is centred, not stretched. */
+.logos {
+  --cols: 2;
+  --gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .logos {
+    --cols: 3;
+    --gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logos {
+    --cols: 5;
+    margin-top: 28px;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  height: 72px;
+  padding-inline: 12px;
+  background: var(--vibe-surface);
+  border: 1px solid var(--vibe-line);
+}
+
+/* The name in display type, only for a platform that has no logo file yet */
+.wordmark {
+  --fs: 22px;
+  --fw: 600;
+  --lh: 1;
+  --ls: 0.06em;
+  color: var(--vibe-text-2);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .wordmark {
+    --fs: 26px;
+  }
+}
+
+/* A logo file, as supplied (white or reversed: the strip is dark). The square marks and a wide official logo both fit
+   in this height, and nothing is recoloured, which the brand rules usually do not allow. */
+.img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 32px;
+  object-fit: contain;
+}

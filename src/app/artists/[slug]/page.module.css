@@ -1,0 +1,334 @@
+/*
+ * Mobile: one flex column. .left and .right use display: contents so their children can be re-ordered:
+ * portrait, name and bio, facts, Listen and Worked with, then the Book panel.
+ * Desktop: two real columns (portrait and Book panel left, text right).
+ */
+.layout {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.left,
+.right {
+  display: contents;
+}
+
+.portrait {
+  order: 1;
+}
+
+.intro {
+  order: 2;
+  margin-top: 22px;
+}
+
+.facts {
+  order: 3;
+  margin-top: 24px;
+  border-top: 1px solid var(--vibe-line);
+}
+
+.actions {
+  order: 4;
+}
+
+.book {
+  order: 5;
+  margin-top: 36px;
+}
+
+.role {
+  --fs: 12px;
+  color: var(--vibe-red-text);
+}
+
+.name {
+  --fs: calc(68px + 60 * var(--vp));
+  --lh: 0.92;
+  margin-top: 8px;
+}
+
+.lead {
+  --fs: calc(18px + 6 * var(--vp));
+  --lh: 1.55;
+  margin-top: 14px;
+}
+
+.bio {
+  --fs: calc(15px + 3 * var(--vp));
+  --lh: 1.6;
+  margin-top: 12px;
+  max-width: 620px;
+}
+
+/* Facts: a two-column list on mobile, label over value on desktop */
+.fact {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 0 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--vibe-line);
+}
+
+.factLabel {
+  --fs: 11px;
+  padding-top: 3px;
+}
+
+.factValue {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--vibe-text-1);
+}
+
+.listen {
+  margin-top: 32px;
+}
+
+.listen > * {
+  width: 100%;
+}
+
+.worked {
+  margin-top: 36px;
+}
+
+.workedTitle {
+  --fs: 32px;
+  --lh: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-family: var(--vibe-font-body);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vibe-text-3);
+  transition: color var(--vibe-dur-fast) ease-out;
+}
+.call:hover {
+  color: var(--vibe-red-text);
+}
+
+/* Lower blocks */
+.lower {
+  background: var(--vibe-bg-0);
+}
+
+.lowerInner {
+  padding-bottom: 40px;
+}
+
+.lowerTitle {
+  --fs: 32px;
+  --lh: 1;
+}
+
+.related {
+  margin-top: 0;
+}
+
+.relatedCard {
+  margin-top: 14px;
+}
+
+.more {
+  margin-top: 40px;
+}
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* From 768 px the profile is two columns: portrait and Book panel on the left, the text on the right.
+   (One tall portrait across a whole tablet screen pushes the name below the fold.) */
+@media (min-width: 768px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 10fr);
+    align-items: start;
+    gap: 32px 40px;
+    margin-top: 12px;
+  }
+
+  .left,
+  .right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .portrait,
+  .intro,
+  .facts,
+  .actions,
+  .book {
+    order: 0;
+  }
+
+  .book {
+    margin-top: 24px;
+  }
+
+  .intro {
+    margin-top: 0;
+  }
+
+  .listen > * {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 458fr) minmax(0, 590fr);
+    gap: 40px 72px;
+    margin-top: 20px;
+  }
+
+  .role {
+    --fs: 13px;
+  }
+
+  .name {
+    --lh: 0.88;
+    margin-top: 12px;
+  }
+
+  .lead {
+    margin-top: 24px;
+  }
+
+  .bio {
+    margin-top: 14px;
+    --lh: 1.65;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 0 24px;
+    margin-top: 28px;
+    border-top: 0;
+    border-bottom: 1px solid var(--vibe-line);
+  }
+
+  .fact {
+    display: block;
+    padding: 16px 0;
+    border-top: 1px solid var(--vibe-line);
+    border-bottom: 0;
+  }
+
+  .factLabel {
+    padding-top: 0;
+  }
+
+  .factValue {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 32px;
+  }
+
+  .listen {
+    margin-top: 0;
+  }
+
+  .worked {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .workedTitle {
+    margin-right: 6px;
+    font-family: var(--vibe-font-body);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--vibe-text-3);
+  }
+
+  .chips {
+    margin-top: 0;
+  }
+
+  /* Lower band: Related story left, More artists right */
+  .lower {
+    background: var(--vibe-bg-1);
+    border-top: 1px solid var(--vibe-line);
+  }
+
+  .lowerInner {
+    display: grid;
+    grid-template-columns: minmax(0, 446fr) minmax(0, 610fr);
+    gap: 48px 64px;
+    padding-block: 80px 88px;
+  }
+
+  .lowerTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--vibe-font-body);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--vibe-red-text);
+  }
+  .lowerTitle::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--vibe-red);
+  }
+
+  .relatedCard {
+    margin-top: 20px;
+  }
+
+  .more {
+    margin-top: 0;
+  }
+
+  .moreGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  /* No related story: More artists takes the whole row, three cards wide, not the narrow left column */
+  .more:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .more:only-child .moreGrid {
+    grid-template-columns: repeat(3, minmax(0, 190px));
+  }
+}

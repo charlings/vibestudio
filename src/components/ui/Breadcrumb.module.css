@@ -1,0 +1,42 @@
+.nav {
+  font-family: var(--vibe-font-body);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vibe-text-3);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--vibe-text-3);
+  transition: color var(--vibe-dur-fast) ease-out;
+}
+.link:hover {
+  color: var(--vibe-red-text);
+}
+
+.current {
+  color: var(--vibe-text-1);
+}
+
+.sep {
+  color: var(--vibe-line-strong);
+}

@@ -1,0 +1,153 @@
+/* Mobile order: heading, form, direct contact. Desktop: heading and direct rows left, form right. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.head {
+  min-width: 0;
+}
+
+.title {
+  --fs: calc(56px + 32 * var(--vp));
+  --lh: 0.92;
+  margin-top: 12px;
+}
+
+.lead {
+  --fs: 16px;
+  margin-top: 14px;
+  max-width: 440px;
+}
+
+.form {
+  margin-top: 24px;
+}
+
+.direct {
+  margin-top: 32px;
+  min-width: 0;
+}
+
+.directLabel {
+  margin-bottom: 10px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 8px 14px;
+  background: var(--vibe-surface);
+  border: 1px solid var(--vibe-line);
+  transition:
+    background-color var(--vibe-dur-fast) ease-out,
+    border-color var(--vibe-dur-fast) ease-out;
+}
+.row + .row,
+.rows > span + .row,
+.rows > :not(:first-child) .row {
+  margin-top: -1px;
+}
+.row:hover {
+  position: relative;
+  z-index: 1;
+  background: var(--vibe-raised);
+  border-color: var(--vibe-line-strong);
+}
+
+.rowIcon,
+.rowArrow {
+  color: var(--vibe-red-text);
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowLabel {
+  display: block;
+  --fs: 11px;
+}
+
+.rowValue {
+  display: block;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--vibe-text-1);
+  overflow-wrap: anywhere;
+}
+
+.followLabel {
+  margin-top: 24px;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (min-width: 768px) {
+  .rowIcon {
+    width: 24px;
+    height: 24px;
+  }
+  .row {
+    gap: 16px;
+    min-height: 68px;
+    padding: 8px 18px;
+  }
+  .rowValue {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      'head form'
+      'direct form';
+    grid-template-rows: auto 1fr;
+    column-gap: 72px;
+  }
+
+  .head {
+    grid-area: head;
+  }
+  .form {
+    grid-area: form;
+    margin-top: 0;
+    align-self: start;
+  }
+  .direct {
+    grid-area: direct;
+    margin-top: 32px;
+  }
+
+  .lead {
+    --fs: 19px;
+    margin-top: 20px;
+  }
+
+  .title {
+    margin-top: 14px;
+  }
+
+  .directLabel {
+    display: none;
+  }
+
+  .followLabel {
+    margin-top: 28px;
+  }
+}

@@ -1,0 +1,45 @@
+.shell {
+  background: var(--vibe-bg-0);
+}
+
+.alt {
+  background: var(--vibe-bg-1);
+}
+
+.inner {
+  padding-block: 36px 40px;
+}
+
+.tight {
+  padding-top: 8px;
+}
+
+.photo {
+  padding-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-block: 56px 64px;
+  }
+  .tight {
+    padding-top: 16px;
+  }
+  .photo {
+    padding-top: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding-block: 72px 96px;
+  }
+  .tight {
+    padding-top: 16px;
+    padding-bottom: 88px;
+  }
+  /* A split hero starts with its heading, so it keeps the standard desktop rhythm */
+  .photo {
+    padding-top: 72px;
+  }
+}

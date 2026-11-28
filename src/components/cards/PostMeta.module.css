@@ -1,0 +1,20 @@
+.meta {
+  --fs: 12px;
+  --ls: 0.1em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+:global(.post-rt) {
+  display: contents;
+}
+
+.tag {
+  color: var(--vibe-red-text);
+}
+
+.meta time {
+  font-variant-numeric: tabular-nums;
+}

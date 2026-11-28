@@ -1,0 +1,33 @@
+.title {
+  --fs: calc(64px + 48 * var(--vp));
+  --lh: 0.92;
+  margin-top: 12px;
+}
+
+.about {
+  --fs: calc(54px + 50 * var(--vp));
+  --lh: 0.94;
+}
+
+.intro {
+  --fs: calc(16px + 5 * var(--vp));
+  --lh: 1.55;
+  margin-top: 16px;
+  max-width: 620px;
+}
+
+/* The About opener reads a little larger: 17 px on mobile, 21 px on desktop (spec 8.6) */
+.aboutIntro {
+  --fs: calc(17px + 4 * var(--vp));
+  --lh: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .title {
+    --lh: 0.88;
+    margin-top: 14px;
+  }
+  .intro {
+    margin-top: 20px;
+  }
+}

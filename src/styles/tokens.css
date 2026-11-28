@@ -1,0 +1,84 @@
+/*
+ * VIBE "Stage Light" design tokens.
+ * Source of truth: UI improvement spec, section 4 (colours, type), section 5 (layout) and section 11 (motion).
+ * Colours were sampled from phone screenshots of the preview: confirm the hex values and the font with VIBE.
+ */
+:root {
+  /* Surfaces */
+  --vibe-bg-0: #090909;        /* page, hero */
+  --vibe-bg-1: #0F0F15;        /* alternate sections, footer, event strip */
+  --vibe-surface: #15151B;     /* cards, rows, inputs, panels */
+  --vibe-raised: #1B1B22;      /* row hover, pressed outline button, image-slot base */
+
+  /* Lines */
+  --vibe-line: #27272B;        /* hairlines and card borders */
+  --vibe-line-strong: #6B6B73; /* outline buttons, inputs, chips */
+
+  /* Text */
+  --vibe-text-1: #F1F0EE;      /* headings, key copy */
+  --vibe-text-2: #D2D1CF;      /* lead paragraphs */
+  --vibe-text-3: #9A9AA0;      /* meta, captions, body on cards */
+
+  /* Brand red */
+  --vibe-red: #E11B2D;         /* button fill, rules, selected chip */
+  --vibe-red-text: #FE3A48;    /* red text and icons on dark, focus ring */
+  --vibe-red-hover: #C21626;   /* primary button hover */
+  --vibe-red-pressed: #A8111F; /* primary button pressed */
+
+  /* Type (Teko and Roboto are stand-ins for the brand fonts) */
+  --vibe-font-display: var(--font-teko), Teko, Oswald, 'Arial Narrow', sans-serif;
+  --vibe-font-body: var(--font-roboto), Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Focus */
+  --vibe-focus: 2px solid var(--vibe-red-text);
+  --vibe-focus-offset: 3px;
+
+  /* Layout */
+  --vibe-container: 1200px;
+  --vibe-margin: 16px;         /* page margin: 16 mobile, 24 tablet, 40 desktop */
+  --vibe-header-h: 64px;       /* 64 mobile, 88 desktop */
+  --vibe-progress-h: 3px;
+  --vibe-scroll-offset: calc(var(--vibe-header-h) + var(--vibe-progress-h) + 24px);
+
+  /* Spacing scale (4 px base) */
+  --vibe-space-1: 4px;
+  --vibe-space-2: 8px;
+  --vibe-space-3: 12px;
+  --vibe-space-4: 16px;
+  --vibe-space-5: 24px;
+  --vibe-space-6: 32px;
+  --vibe-space-7: 40px;
+  --vibe-space-8: 48px;
+  --vibe-space-9: 64px;
+  --vibe-space-10: 80px;
+  --vibe-space-11: 96px;
+
+  /* Motion (section 11) */
+  --vibe-dur-fast: 150ms;      /* hover and focus colour */
+  --vibe-dur-press: 80ms;
+  --vibe-dur-menu: 320ms;
+  --vibe-dur-image: 400ms;
+  --vibe-ease-menu: cubic-bezier(.2, .7, .2, 1);
+
+  /*
+   * Fluid scale: --vp runs from 0 at 360 px wide to 1px at 1440 px wide.
+   * A size that is 54 on mobile and 104 on desktop is  calc(54px + 50 * var(--vp)).
+   */
+  --vp: clamp(0px, calc((100vw - 360px) / 1080), 1px);
+
+  /* Stage haze (image slots): a red radial haze from a top corner plus two beams at 8 to 20 % red */
+  --vibe-beams-0: linear-gradient(112deg, rgba(225,27,45,0) 36%, rgba(225,27,45,.20) 44%, rgba(225,27,45,0) 52%), linear-gradient(98deg, rgba(225,27,45,0) 58%, rgba(225,27,45,.12) 65%, rgba(225,27,45,0) 72%);
+  --vibe-beams-1: linear-gradient(68deg, rgba(225,27,45,0) 30%, rgba(225,27,45,.18) 38%, rgba(225,27,45,0) 46%), linear-gradient(82deg, rgba(225,27,45,0) 52%, rgba(225,27,45,.10) 60%, rgba(225,27,45,0) 68%);
+  --vibe-beams-2: linear-gradient(122deg, rgba(225,27,45,0) 18%, rgba(225,27,45,.16) 26%, rgba(225,27,45,0) 34%), linear-gradient(104deg, rgba(225,27,45,0) 60%, rgba(225,27,45,.16) 68%, rgba(225,27,45,0) 76%);
+}
+
+@media (min-width: 768px) {
+  :root { --vibe-margin: 24px; }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --vibe-margin: 40px;
+    --vibe-header-h: 88px;
+  }
+}

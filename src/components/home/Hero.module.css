@@ -1,0 +1,142 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  /* One screen on a phone: header and progress bar are sticky above it */
+  min-height: calc(100vh - var(--vibe-header-h) - var(--vibe-progress-h));
+  min-height: calc(100svh - var(--vibe-header-h) - var(--vibe-progress-h));
+  background: var(--vibe-bg-0);
+}
+
+.inner {
+  flex: 1 0 auto;
+  padding-bottom: 24px;
+}
+
+/* Mobile: full-bleed image, 296 px at 360 px wide, growing with the screen */
+.media {
+  position: relative;
+  height: calc(296px + 200 * var(--vp));
+  margin-inline: calc(var(--vibe-margin) * -1);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* Fade the photo into the page so the headline reads over it */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 9, 0.45) 0%,
+    rgba(9, 9, 9, 0) 28%,
+    rgba(9, 9, 9, 0.8) 78%,
+    var(--vibe-bg-0) 100%
+  );
+}
+
+.bar {
+  display: none;
+}
+
+.copy {
+  position: relative;
+  margin-top: -76px;
+}
+
+.title {
+  --fs: calc(54px + 50 * var(--vp));
+  --lh: 0.94;
+  margin-top: 14px;
+}
+
+.lead {
+  --fs: calc(16px + 5 * var(--vp));
+  --lh: 1.55;
+  margin-top: 14px;
+  max-width: 520px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.actions > * {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+  .actions > * {
+    width: auto;
+  }
+}
+
+/* Desktop: two columns, image on the right with a red bar and side scrims */
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px 64px;
+    padding-block: 64px 72px;
+  }
+
+  .media {
+    grid-column: 2;
+    grid-row: 1;
+    height: calc(480px + 120 * var(--vp));
+    margin-inline: 0;
+  }
+
+  .scrim {
+    background:
+      linear-gradient(90deg, rgba(9, 9, 9, 0.55) 0%, rgba(9, 9, 9, 0) 30%),
+      linear-gradient(0deg, rgba(9, 9, 9, 0.5) 0%, rgba(9, 9, 9, 0) 30%);
+  }
+
+  .bar {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 96px;
+    height: 4px;
+    background: var(--vibe-red);
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .eyebrow {
+    --rule: 40px;
+  }
+
+  .title {
+    --lh: 0.9;
+    margin-top: 18px;
+  }
+
+  .lead {
+    margin-top: 24px;
+  }
+
+  .actions {
+    margin-top: 32px;
+  }
+}

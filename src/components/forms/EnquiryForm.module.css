@@ -1,0 +1,266 @@
+.shell {
+  min-width: 0;
+}
+
+/* The card look (spec 6.8) is for 768 px and up. Mobile keeps the form plain on the page. */
+@media (min-width: 768px) {
+  .card {
+    padding: 32px;
+    background: var(--vibe-surface);
+    border: 1px solid var(--vibe-line);
+    border-top: 2px solid var(--vibe-red);
+  }
+}
+
+.reset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.types {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0 0 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Radio chips: the input covers the chip so the whole chip is the target */
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+
+.radio {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--vibe-font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--vibe-text-1);
+  border: 1px solid var(--vibe-line-strong);
+  transition:
+    background-color var(--vibe-dur-fast) ease-out,
+    border-color var(--vibe-dur-fast) ease-out;
+}
+
+.chip:hover .face {
+  border-color: var(--vibe-text-1);
+}
+
+.radio:checked + .face,
+.chip:hover .radio:checked + .face {
+  background: var(--vibe-red);
+  border-color: var(--vibe-red);
+  color: #fff;
+}
+
+.radio:focus-visible + .face {
+  outline: var(--vibe-focus);
+  outline-offset: 2px;
+}
+
+.radio:disabled + .face {
+  background: var(--vibe-bg-1);
+  border-color: var(--vibe-line);
+  color: var(--vibe-line-strong);
+}
+.radio:disabled {
+  cursor: not-allowed;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .names {
+    grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr));
+    column-gap: 16px;
+  }
+}
+
+.field {
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.names .field:first-child {
+  margin-top: 0;
+}
+@media (min-width: 768px) {
+  .names .field:nth-child(2) {
+    margin-top: 0;
+  }
+}
+
+.label {
+  display: block;
+  /* The boards' label sits in a 22.5 px line (15 px body text x 1.5), which gives each field its airy rhythm */
+  line-height: 22.5px;
+}
+
+.star {
+  color: var(--vibe-red-text);
+}
+
+.control {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+  padding: 0 14px;
+  background: var(--vibe-surface);
+  border: 1px solid var(--vibe-line-strong);
+  border-radius: 0;
+  color: var(--vibe-text-1);
+  font-family: var(--vibe-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  transition:
+    border-color var(--vibe-dur-fast) ease-out,
+    box-shadow var(--vibe-dur-fast) ease-out;
+}
+
+.area {
+  height: 120px;
+  min-height: 120px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+@media (min-width: 768px) {
+  .area {
+    height: 132px;
+    min-height: 132px;
+  }
+}
+
+/* The card is already surface-coloured on desktop; inputs stay surface per spec, with the stronger border */
+.control:hover {
+  border-color: var(--vibe-text-3);
+}
+
+.control:focus,
+.control:focus-visible {
+  outline: none;
+  border-color: var(--vibe-red-text);
+  box-shadow: 0 0 0 3px rgba(254, 58, 72, 0.28);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--vibe-red-text);
+}
+
+.control:disabled {
+  background: var(--vibe-bg-1);
+  border-color: var(--vibe-line);
+  color: var(--vibe-line-strong);
+  cursor: not-allowed;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--vibe-red-text);
+}
+.error svg {
+  margin-top: 1px;
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.alert {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--vibe-bg-1);
+  border: 1px solid var(--vibe-red-text);
+  color: var(--vibe-text-1);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.alert svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--vibe-red-text);
+}
+.alert a {
+  color: var(--vibe-red-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.submit {
+  margin-top: 20px;
+}
+
+/* Success panel */
+.doneIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--vibe-bg-1);
+  border: 1px solid var(--vibe-red);
+  color: var(--vibe-red-text);
+}
+
+.doneTitle {
+  --fs: 40px;
+  --lh: 1;
+  margin-top: 20px;
+}
+.doneTitle:focus-visible {
+  outline-offset: 6px;
+}
+
+.doneText {
+  --fs: 16px;
+  margin-top: 10px;
+  color: var(--vibe-text-2);
+}
+
+.doneAction {
+  margin-top: 24px;
+}

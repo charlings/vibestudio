@@ -1,0 +1,99 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--h);
+  padding: 2px var(--px) 0;
+  font-family: var(--vibe-font-display);
+  font-weight: 600;
+  font-size: var(--fs);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--vibe-dur-fast) ease-out,
+    border-color var(--vibe-dur-fast) ease-out,
+    color var(--vibe-dur-fast) ease-out;
+}
+
+.full {
+  display: flex;
+  width: 100%;
+}
+
+/* Sizes */
+.s { --h: 44px; --px: 16px; --fs: 16px; }
+.m { --h: 48px; --px: 20px; --fs: 18px; }
+.l { --h: 52px; --px: 28px; --fs: 20px; }
+.auto { --h: 48px; --px: 20px; --fs: 18px; }
+.header { --h: 44px; --px: 16px; --fs: 16px; }
+.form { --h: 52px; --px: 20px; --fs: 20px; }
+
+@media (min-width: 1024px) {
+  .auto,
+  .header { --h: 52px; --px: 28px; --fs: 20px; }
+  .form { --h: 56px; --fs: 21px; }
+}
+
+/* Primary: red fill, white text. 4.78:1 on red, 6.11:1 on hover, 7.60:1 pressed */
+.primary {
+  background: var(--vibe-red);
+  border-color: var(--vibe-red);
+  color: #fff;
+}
+.primary:hover {
+  background: var(--vibe-red-hover);
+  border-color: var(--vibe-red-hover);
+}
+.primary:active {
+  background: var(--vibe-red-pressed);
+  border-color: var(--vibe-red-pressed);
+  transition-duration: var(--vibe-dur-press);
+}
+
+/* Secondary: transparent, 1 px line-strong border */
+.outline {
+  background: transparent;
+  border-color: var(--vibe-line-strong);
+  color: var(--vibe-text-1);
+}
+.outline:hover {
+  border-color: var(--vibe-text-1);
+}
+.outline:active {
+  background: var(--vibe-raised);
+  transition-duration: var(--vibe-dur-press);
+}
+
+/* Disabled: raised fill, line border, line-strong text (secondary stays transparent) */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  border-color: var(--vibe-line);
+  color: var(--vibe-line-strong);
+  pointer-events: none;
+}
+.primary:disabled,
+.primary[aria-disabled='true'] {
+  background: var(--vibe-raised);
+}
+.outline:disabled,
+.outline[aria-disabled='true'] {
+  background: transparent;
+}
+
+.arrow {
+  transition: transform var(--vibe-dur-fast) ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
